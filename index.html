@@ -49,6 +49,7 @@
 <div class="card">
   <strong>这个应用做什么</strong>
   <ul>
+    <li>通过 TikTok Content Posting API 把视频上传并发布到已授权的 TikTok 账号</li>
     <li>通过 YouTube Data API v3 上传视频到已授权的 YouTube 频道</li>
     <li>通过 Meta Graph API 发布 Facebook 主页贴文、快拍与 Instagram 内容</li>
     <li>记录每次发布的平台、账号、结果与回执链接，便于核对</li>
@@ -56,9 +57,19 @@
 </div>
 
 <h2>授权方式</h2>
-<p>应用只在你主动点击「授权」时，通过 Google 或 Meta 的标准 OAuth 流程获取访问权限。
-授权范围限于上传内容与读取频道基本信息，不读取你的邮件、云盘、通讯录或浏览记录。
-所有凭据仅保存在你运行本工具的这台电脑上。</p>
+<p>应用只在你主动点击「授权」时，通过 TikTok、Google 或 Meta 的标准 OAuth 流程获取访问权限。
+授权范围限于上传内容、发布内容与读取账号基本信息，
+不读取你的私信、关注列表、浏览记录或其他与你所管理账号无关的数据。
+所有凭据仅保存在运行本工具的服务器上。</p>
+
+<h2>关于 TikTok 的接入</h2>
+<ul>
+  <li><strong>使用的接口</strong>：TikTok Content Posting API（含 Login Kit 授权）</li>
+  <li><strong>申请的权限</strong>：<code>user.info.basic</code>（读取账号昵称与头像，用于在界面上确认发布目标）、
+      <code>video.upload</code> 与 <code>video.publish</code>（上传并发布视频）</li>
+  <li><strong>用途</strong>：仅把本公司运营人员主动提交的营销视频，发布到其本人有权管理的 TikTok 账号</li>
+  <li><strong>不涉及</strong>：不读取私信、不关注或取关他人、不获取粉丝列表、不投放广告</li>
+</ul>
 
 <h2>数据与隐私</h2>
 <p>关于我们如何访问、使用、存储和共享数据，请阅读
@@ -71,7 +82,7 @@
 <footer>
   运营主体：Pretty Face (Shanghai) Medical Equipment Co., Ltd.<br>
   联系方式：<a href="mailto:alex@pf-med.com">alex@pf-med.com</a><br>
-  域名：google.oauth.pf-med.com · 最近更新：2026-11-10
+  域名：google.oauth.pf-med.com · 最近更新：2026-11-27
 </footer>
 </div>
 </body>

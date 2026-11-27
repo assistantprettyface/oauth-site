@@ -17,6 +17,7 @@
     h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
     .sub { color: #6b7280; font-size: 14px; margin: 0; }
     h2 { font-size: 17px; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid #eceff3; }
+    h3 { font-size: 15px; font-weight: 500; margin: 20px 0 4px; }
     p, li { font-size: 15px; }
     ul { padding-left: 22px; }
     code {
@@ -39,7 +40,7 @@
 <div class="wrap">
 <header>
   <h1>隐私政策</h1>
-  <p class="sub">PrettyFace 发布台 · 最近更新：2026-11-10</p>
+  <p class="sub">PrettyFace 发布台 · 最近更新：2026-11-27</p>
 </header>
 
 <p>本隐私政策说明 PrettyFace 发布台（下称「本应用」）在你授权后，
@@ -48,15 +49,18 @@
 为公司内部工具，不对外提供服务注册。</p>
 
 <h2>一、我们访问哪些数据</h2>
-<p>仅在你明确授权后，本应用会通过官方 API 访问以下范围内的数据：</p>
+<p>仅在你明确授权后，本应用会通过各平台的官方 API 访问以下范围内的数据：</p>
 <ul>
+  <li><strong>TikTok</strong>：所授权账号的 <code>open_id</code>、昵称与头像（用于在界面上确认发布目标），
+      以及上传视频与发布视频所需的权限；发布后读取该视频的处理状态与公开链接。</li>
   <li><strong>YouTube</strong>：所授权频道的频道名称与 ID、视频列表、上传视频所需的上传权限；
       以及在发布后读取该视频的处理状态与链接。</li>
   <li><strong>Facebook / Instagram</strong>：所授权主页或个人专业号的名称与 ID、
       发布贴文与快拍所需的内容发布权限。</li>
 </ul>
-<p>本应用<strong>不会</strong>访问你的 Gmail 邮件内容、Google 云端硬盘文件、日历、通讯录、
-浏览记录，也不会读取与你所管理频道无关的任何账号数据。</p>
+<p>本应用<strong>不会</strong>访问以下内容：TikTok 的私信与聊天记录、关注与粉丝列表、
+浏览与观看历史、通讯录、设备相册；也不会访问你的 Gmail 邮件内容、Google 云端硬盘文件、
+日历、通讯录或浏览记录，更不会读取与你所管理账号无关的任何账号数据。</p>
 
 <h2>二、我们如何使用这些数据</h2>
 <ul>
@@ -67,22 +71,29 @@
 <p>数据仅用于上述目的，不用于广告投放、用户画像、信用评估或任何二次分析。</p>
 
 <h2>三、数据存储与安全</h2>
-<p>本应用在你自己的电脑上运行，不设云端服务器：</p>
+<p>本应用在公司内部的一台服务器上运行，仅通过局域网供内部运营人员使用，不对外网开放：</p>
 <ul>
-  <li>授权凭据（OAuth refresh token）保存在本机目录 <code>.data/tokens.json</code></li>
+  <li>授权凭据（TikTok / Google / Meta 的 access token 与 refresh token）保存在服务器本机目录
+      <code>.data/tokens.json</code></li>
   <li>浏览器登录态（如使用浏览器通道）保存在本机 <code>cookies/</code> 目录</li>
-  <li>发布记录保存在本机，不上传至任何第三方</li>
+  <li>发布记录与素材保存在本机 <code>.data/</code> 目录，不上传至任何第三方</li>
 </ul>
-<p>我们不将这些凭据上传到外部服务器，也不做跨设备同步。删除本地文件即可彻底移除凭据。</p>
+<p>凭据文件不对公网暴露，服务仅监听内网地址。删除本地文件即可彻底移除凭据。</p>
 
 <h2>四、数据共享</h2>
 <p>我们<strong>不向任何第三方出售、出租或共享</strong>你的数据。
 数据只在你的设备与你所授权的平台（Google / Meta）之间传输，用于完成你主动发起的发布操作。</p>
 
-<h2>五、数据保留</h2>
-<p>凭据与发布记录一直保留在你本机，直到你主动删除对应账号或文件。
-你可以随时在 <a href="https://myaccount.google.com/permissions">Google 账号权限页</a>
-撤销本应用的访问权，撤销后本应用将无法再调用相关 API。</p>
+<h2>五、数据保留与删除</h2>
+<p>凭据与发布记录一直保留在本机，直到你主动删除对应账号或文件。
+你可以通过以下任一方式终止授权并删除数据：</p>
+<ul>
+  <li>在 TikTok 的「设置 → 安全与登录 → 管理应用权限」中移除本应用</li>
+  <li>在 <a href="https://myaccount.google.com/permissions">Google 账号权限页</a> 撤销本应用的访问权</li>
+  <li>在 Meta 的「应用和网站」设置中移除本应用</li>
+  <li>或直接联系我们，由我们删除服务器上对应的凭据与记录</li>
+</ul>
+<p>撤销授权后，本应用将立即失去调用相关接口的能力，无法再读取或发布任何内容。</p>
 
 <h2>六、你的权利</h2>
 <ul>
@@ -91,7 +102,22 @@
   <li>停止使用并删除本应用的全部本地数据</li>
 </ul>
 
-<h2>七、Google 用户数据的使用承诺（Limited Use）</h2>
+<h2>七、第三方平台数据处理承诺</h2>
+
+<h3>TikTok</h3>
+<p>本应用对 TikTok 用户数据的使用遵循
+<a href="https://developers.tiktok.com/doc/tiktok-api-terms-of-service">TikTok API Services Terms of Service</a>
+与 <a href="https://www.tiktok.com/legal/privacy-policy">TikTok 隐私政策</a>，具体承诺如下：</p>
+<ul>
+  <li>仅收集为实现本应用已声明的发布功能所必需的数据（账号标识与发布权限）</li>
+  <li>不将 TikTok 用户数据用于广告投放、用户画像或任何与发布无关的用途</li>
+  <li>不将 TikTok 用户数据转让、出售或共享给任何第三方</li>
+  <li>不使用 TikTok 用户数据训练人工智能或机器学习模型</li>
+  <li>除完成发布所必需外，不长期留存视频内容本身；发布记录仅保留平台、账号、结果与链接</li>
+  <li>凭据仅存储于内网服务器并限制访问</li>
+</ul>
+
+<h3>Google（Limited Use）</h3>
 <p>本应用对 Google 用户数据的使用遵循
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，
 包括其中的 Limited Use（有限使用）要求：</p>

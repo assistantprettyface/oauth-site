@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>授权结果 · PrettyFace 发布台</title>
+<style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0 20px 64px;
+      font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.75; color: #1f2328; background: #ffffff;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { padding: 40px 0 8px; }
+    h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .sub { color: #6b7280; font-size: 14px; margin: 0; }
+    h2 { font-size: 17px; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid #eceff3; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 22px; }
+    code {
+      background: #f4f6f8; padding: 1px 5px; border-radius: 4px;
+      font-size: 13px; font-family: ui-monospace, Consolas, monospace;
+    }
+    a { color: #1a73e8; }
+    .card {
+      border: 1px solid #e5e9ef; border-radius: 10px; padding: 16px 20px;
+      background: #fafbfc; margin: 20px 0;
+    }
+    .card.ok { border-color: #b7e1cd; background: #f2fbf6; }
+    .card.err { border-color: #f5c2c0; background: #fdf3f2; }
+    .card.idle { border-color: #e5e9ef; background: #fafbfc; }
+    .card-title { font-weight: 500; font-size: 15px; margin: 0 0 10px; }
+    .code-box {
+      display: block; width: 100%; margin: 10px 0 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 13px;
+      line-height: 1.6; color: #1f2328;
+      background: #fff; border: 1px solid #d8dee6; border-radius: 8px;
+      word-break: break-all; white-space: pre-wrap;
+      user-select: all;
+    }
+    .btn {
+      display: inline-block; padding: 7px 16px;
+      font-size: 14px; line-height: 1.4;
+      color: #fff; background: #1a73e8;
+      border: 0; border-radius: 8px; cursor: pointer;
+      transition: background .15s ease;
+    }
+    .btn:hover { background: #1667cc; }
+    .btn:active { background: #1259b3; }
+    .btn.done { background: #1d9e75; }
+    .hint { color: #6b7280; font-size: 13px; margin: 12px 0 0; }
+    .kv { margin: 0; font-size: 13px; color: #6b7280; }
+    .kv span { font-family: ui-monospace, Consolas, monospace; color: #1f2328; }
+    footer {
+      margin-top: 48px; padding-top: 16px; border-top: 1px solid #eceff3;
+      color: #8b949e; font-size: 13px;
+    }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>授权结果</h1>
+  <p class="sub">PrettyFace 发布台 · TikTok 授权回调</p>
+</header>
+
+<!-- 成功：拿到 code -->
+<div class="card ok" id="view-ok" hidden>
+  <p class="card-title">授权成功，请把下面的授权码带回发布台</p>
+  <code class="code-box" id="code-text"></code>
+  <button class="btn" id="copy-btn" type="button">复制授权码</button>
+  <p class="hint">
+    回到 PrettyFace 发布台，在「TikTok 授权」处粘贴这个码。<br>
+    <strong>10 分钟内有效</strong>，过期需要重新授权一次。
+  </p>
+</div>
+
+<!-- 失败：用户拒绝或平台报错 -->
+<div class="card err" id="view-err" hidden>
+  <p class="card-title">授权没有完成</p>
+  <p id="err-desc" style="margin:0 0 8px;"></p>
+  <p class="hint">
+    如果是误点了「取消」，回到发布台重新点一次「授权 TikTok」即可。<br>
+    如果反复失败，请联系 <a href="mailto:alex@pf-med.com">alex@pf-med.com</a>。
+  </p>
+</div>
+
+<!-- 直接打开本页 / 刷新后用掉了一次性参数 -->
+<div class="card idle" id="view-idle" hidden>
+  <p class="card-title">这里没有授权码</p>
+  <p style="margin:0 0 8px;">
+    本页只用于接收 TikTok 授权完成后跳转回来的结果。
+    直接打开或刷新后，地址里的一次性参数已经没有了。
+  </p>
+  <p class="hint">
+    需要授权时，请回到 PrettyFace 发布台点击「授权 TikTok」。
+  </p>
+</div>
+
+<h2>说明</h2>
+<ul>
+  <li>授权码只显示在这台设备的这个页面上，<strong>不会发送到任何服务器</strong>。</li>
+  <li>请勿把本页地址或授权码转发给他人——它等同于一次性的账号访问凭证。</li>
+  <li>本页使用后可以直接关闭，浏览器不会保存授权码。</li>
+</ul>
+
+<footer>
+  Pretty Face (Shanghai) Medical Equipment Co., Ltd. · google.oauth.pf-med.com<br>
+  <a href="index.html">返回首页</a> · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a>
+</footer>
+</div>
+
+<script>
+(function () {
+  // 整个页面不发任何网络请求：code 只在本机渲染，避免被第三方脚本带走。
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code') || '';
+  var errCode = params.get('error') || '';
+  var errDesc = params.get('error_description') || '';
+  var scopes = params.get('scopes') || params.get('scope') || '';
+
+  var viewOk = document.getElementById('view-ok');
+  var viewErr = document.getElementById('view-err');
+  var viewIdle = document.getElementById('view-idle');
+  var codeEl = document.getElementById('code-text');
+  var errEl = document.getElementById('err-desc');
+  var btn = document.getElementById('copy-btn');
+
+  function show(el) {
+    viewOk.hidden = true;
+    viewErr.hidden = true;
+    viewIdle.hidden = true;
+    el.hidden = false;
+  }
+
+  if (code) {
+    codeEl.textContent = code;
+    show(viewOk);
+
+    // scopes 只做提示，不参与任何判断；插在授权码和按钮之间才读得顺
+    if (scopes) {
+      var meta = document.createElement('p');
+      meta.className = 'kv';
+      meta.textContent = '已授权范围：' + scopes;
+      viewOk.insertBefore(meta, btn);
+    }
+
+    btn.addEventListener('click', function () {
+      copyText(code).then(function (ok) {
+        if (ok) {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () {
+            btn.textContent = '复制授权码';
+            btn.classList.remove('done');
+          }, 2000);
+        } else {
+          // 复制失败（旧浏览器或权限被拒）：退化成手动选中，用户按 Ctrl+C
+          selectNode(codeEl);
+          btn.textContent = '请按 Ctrl+C 复制';
+        }
+      });
+    });
+  } else if (errCode) {
+    // error_description 来自 URL，属于外部输入，只能用 textContent 写入
+    errEl.textContent = (errDesc || errCode) +
+      (errDesc && errCode ? '（' + errCode + '）' : '') +
+      '。如果用户拒绝了授权，TikTok 返回的正是这个错误。';
+    show(viewErr);
+  } else {
+    show(viewIdle);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text)
+        .then(function () { return true; })
+        .catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function selectNode(node) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) { /* 选中失败不影响用户手动复制 */ }
+  }
+})();
+</script>
+</body>
+</html>
